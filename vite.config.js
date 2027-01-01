@@ -44,5 +44,5 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
     tanstackStart({ srcDirectory: "src" }),
     react(),
-  ],
+  ], build: { rolldownOptions: { external: ["cloudflare:workers"] } }
 });
