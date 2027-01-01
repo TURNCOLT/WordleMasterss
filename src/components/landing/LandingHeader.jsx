@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import Wordmark from "@/components/Wordmark";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function LandingHeader() {
   return (
@@ -8,6 +9,8 @@ export default function LandingHeader() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Wordmark to="/" />
         <div className="flex items-center gap-1.5">
+                  <ThemeToggle />
+
           <Link
             to="/login"
             search={{ returnTo: "/play" }}
