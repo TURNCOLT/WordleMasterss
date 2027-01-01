@@ -18,9 +18,9 @@ import { safeReturnTo } from "@/lib/authReturnTo";
 
 // On a private app a new address becomes an access request: the proven code confirms it for the owner.
 async function submitAccessRequest(confirmationToken) {
-  const { appId } = getAppParams();
+  const { appId, appBaseUrl } = getAppParams();
   if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/access-requests`, {
+  const response = await fetch(`${appBaseUrl || ""}/api/apps/${appId}/access-requests`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ confirmation_token: confirmationToken }),
@@ -33,11 +33,6 @@ async function submitAccessRequest(confirmationToken) {
 
 const isAlreadyVerified = (err) => err?.status === 400 && /already verified/i.test(err?.message ?? "");
 
-/**
- * The /register page: register → OTP → verifyOtp → setToken. Registration alone
- * does not sign the user in (the account is unverified), so the code step is never
- * skipped and loginViaEmailPassword is never called right after register.
- */
 export function RegisterPage() {
   const returnTo = safeReturnTo();
   const [email, setEmail] = useState("");
@@ -48,7 +43,6 @@ export function RegisterPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [mfaChallenge, setMfaChallenge] = useState(null);
-  // Kept once the code is spent, so a failed submit retries only the submit.
   const [confirmationToken, setConfirmationToken] = useState(null);
   const [breached, setBreached] = useState(false);
   const rules = passwordRules(useAppInfo()?.password_policy, password);
@@ -100,7 +94,6 @@ export function RegisterPage() {
         return;
       }
       if (result?.access_token) base44.auth.setToken(result.access_token);
-      // Verified, with a breach warning the user hasn't seen yet: they read it before going on.
       if (result?.password_breached && !breached) {
         setStep("verified_with_note");
         setBusy(false);
@@ -108,8 +101,6 @@ export function RegisterPage() {
       }
       window.location.href = returnTo;
     } catch (err) {
-      // Verified server-side but the answer never arrived: the code is spent and
-      // there is no token, so the only way forward is a normal sign-in.
       if (isAlreadyVerified(err)) setStep("already_verified");
       else setError(err.message || "Invalid verification code");
       setBusy(false);
@@ -128,23 +119,7 @@ export function RegisterPage() {
     }
   }
 
-  // The account is verified; the second sign-in step replaces the whole page and finishes signing in.
   if (mfaChallenge) return <MfaScreen><MfaFlow challenge={mfaChallenge} returnTo={returnTo} /></MfaScreen>;
-
-  // Google is the only sign-up method this app offers.
-  return (
-    <AuthLayout icon={UserPlus} title="Join the arena" subtitle="Create your player profile with Google">
-      <AuthError>{error}</AuthError>
-      <GoogleButton returnTo={returnTo} onError={setError} />
-      <p className="mt-2 text-center text-sm text-muted-foreground">
-        You'll pick a nickname right after signing in. Already playing?{" "}
-        <AuthLink to="/login" returnTo={returnTo}>
-          Sign in
-        </AuthLink>
-      </p>
-    </AuthLayout>
-  );
-
   if (step === "access_requested") {
     return (
       <AuthLayout icon={UserPlus} title="Access requested" subtitle={`We'll email ${email} when the app owner approves it.`}>
@@ -188,7 +163,6 @@ export function RegisterPage() {
           </p>
           <AuthError>{error}</AuthError>
           {breached && <BreachedPasswordNote />}
-          {/* Codes read left-to-right in every language, also on an RTL page. */}
           <div dir="ltr" className="mb-6 flex justify-center">
             <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS} pasteTransformer={(text) => text.replace(/\D/g, "")} value={otpCode} onChange={setOtpCode} autoFocus autoComplete="one-time-code">
               <InputOTPGroup>
