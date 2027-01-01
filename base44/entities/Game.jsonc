@@ -1,0 +1,68 @@
+{
+  "name": "Game",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "length": {
+      "type": "number"
+    },
+    "answer": {
+      "type": "string"
+    },
+    "guesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "playing",
+        "won",
+        "lost",
+        "abandoned"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "playing"
+    },
+    "points_awarded": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "user_id",
+    "length",
+    "answer"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
