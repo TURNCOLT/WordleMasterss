@@ -12,7 +12,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Worlde Arena - Play Online & Unlimited" },
+      { title: "Wordle Arena - Play Online & Unlimited" },
       { name: "description", content: "Wordle Arena : guess 5, 6 or 7 letter words, earn points and climb the leaderboard." },
       { name: "theme-color", content: "#f6f3ec" },
     ],
