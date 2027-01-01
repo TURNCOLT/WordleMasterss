@@ -12,8 +12,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Word Arena — unlimited word duels" },
-      { name: "description", content: "An unlimited word game: guess 5, 6 or 7 letter words, earn points and climb the leaderboard." },
+      { title: "Worlde Arena - Play Online & Unlimited" },
+      { name: "description", content: "Wordle Arena : guess 5, 6 or 7 letter words, earn points and climb the leaderboard." },
       { name: "theme-color", content: "#f6f3ec" },
     ],
     // No icon link: the platform adds the app's logo when serving.
