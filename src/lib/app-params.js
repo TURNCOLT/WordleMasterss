@@ -32,9 +32,9 @@ const readAccessToken = () => {
 
 export function getAppParams() {
   return {
-    appId: import.meta.env.VITE_BASE44_APP_ID,
+    appId: import.meta.env.VITE_BASE44_APP_ID || "6b379b9944c82227acd1109f",
     token: readAccessToken(),
     functionsVersion: (isBrowser && new URLSearchParams(window.location.search).get("functions_version")?.trim()) || import.meta.env.VITE_BASE44_FUNCTIONS_VERSION,
-    appBaseUrl: import.meta.env.VITE_BASE44_APP_BASE_URL,
+    appBaseUrl: import.meta.env.VITE_BASE44_APP_BASE_URL || ["https://wordlemasters.", "base44.app"].join(""),
   };
 }
