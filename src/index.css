@@ -150,3 +150,44 @@
     transform: translateY(0);
   }
 }
+/* --- GECE MODU (DARK MODE) RENKLERİ --- */
+.dark {
+  --background: 30 12% 9%;
+  --foreground: 40 24% 94%;
+  --card: 30 11% 13%;
+  --card-foreground: 40 24% 94%;
+  --popover: 30 11% 13%;
+  --popover-foreground: 40 24% 94%;
+  --primary: 158 45% 42%;
+  --primary-foreground: 30 12% 8%;
+  --secondary: 30 10% 18%;
+  --secondary-foreground: 40 24% 94%;
+  --muted: 30 10% 17%;
+  --muted-foreground: 35 10% 62%;
+  --accent: 34 75% 54%;
+  --accent-foreground: 30 12% 8%;
+  --destructive: 6 68% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 10% 21%;
+  --input: 30 10% 23%;
+  --ring: 158 45% 42%;
+  --sidebar-background: 30 12% 9%;
+  --sidebar-foreground: 40 24% 94%;
+  --sidebar-primary: 158 45% 42%;
+  --sidebar-primary-foreground: 30 12% 8%;
+  --sidebar-accent: 30 10% 18%;
+  --sidebar-accent-foreground: 40 24% 94%;
+  --sidebar-border: 30 10% 21%;
+  --sidebar-ring: 158 45% 42%;
+  --tile-correct: 158 45% 38%;
+  --tile-present: 34 75% 52%;
+  --tile-absent: 30 8% 28%;
+}
+
+.dark .tile-correct {
+  color: #ffffff;
+}
+
+.dark .tile-absent {
+  color: #f5f2eb;
+}
