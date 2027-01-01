@@ -30,9 +30,9 @@ function formatWait(seconds) {
 
 // Sign-in with a one-time email code, and the access request a private app asks for: no SDK method covers them.
 async function post(path, body) {
-  const { appId } = getAppParams();
-  if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/${path}`, {
+  const { appId, appBaseUrl } = getAppParams();
+ if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
+  const response = await fetch(`${appBaseUrl || ""}/api/apps/${appId}/${path}`, {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -59,7 +59,7 @@ export function LoginPage() {
   const [step, setStep] = useState("form");
   const [codeResent, setCodeResent] = useState(false);
   // With email codes on, the page asks for an email and sends a code; the password form is a fallback.
-  const [usePassword, setUsePassword] = useState(false);
+  const [usePassword, setUsePassword] = useState(true);
   const [code, setCode] = useState("");
   const [sending, setSending] = useState(false);
   const [cooldown, setCooldown] = useCooldown();
