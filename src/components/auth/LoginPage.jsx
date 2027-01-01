@@ -166,17 +166,6 @@ export function LoginPage() {
   // The second sign-in step (authenticator app or text message) replaces the whole page.
   if (mfaChallenge) return <MfaScreen><MfaFlow challenge={mfaChallenge} returnTo={returnTo} /></MfaScreen>;
 
-  // Google is the only sign-in method this app offers.
-  return (
-    <AuthLayout icon={LogIn} title="Word Arena" subtitle="Sign in with Google to play and climb the leaderboard">
-      <AuthError>{error}</AuthError>
-      <GoogleButton returnTo={returnTo} onError={setError} />
-      <p className="mt-2 text-center text-sm text-muted-foreground">
-        First time here? Continue with Google and you'll pick your player nickname next.
-      </p>
-    </AuthLayout>
-  );
-
   if (step === "access_requested") {
     return (
       <AuthLayout icon={Mail} title="Access requested" subtitle={<>We'll email <bdi className="break-words">{email}</bdi> when the app owner approves it.</>}>
