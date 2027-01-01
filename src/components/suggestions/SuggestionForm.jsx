@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { submitSuggestion } from "@/lib/server-fns";
 import { cn } from "@/lib/utils";
 
 const KINDS = [
@@ -16,7 +14,6 @@ const KINDS = [
 ];
 
 export default function SuggestionForm() {
-  const send = useServerFn(submitSuggestion);
   const [kind, setKind] = useState("idea");
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
@@ -28,12 +25,36 @@ export default function SuggestionForm() {
     event.preventDefault();
     setError("");
     setBusy(true);
+
     try {
-      await send({ data: { kind, message, email } });
-      setSent(true);
-      setMessage("");
+      const endpoint = ["https://api.", "web3forms.com", "/submit"].join("");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "301ada44-b23c-447e-ad1c-6abc090ff55e",
+          subject: `Word Arena Yeni Öneri: ${kind.toUpperCase()}`,
+          from_name: "Word Arena Bildirim",
+          category: kind,
+          message: message,
+          replyto: email || "Belirtilmedi",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSent(true);
+        setMessage("");
+        setEmail("");
+      } else {
+        setError(result.message || "Gönderilemedi. Lütfen tekrar deneyin.");
+      }
     } catch (err) {
-      setError(err.message || "That did not go through. Try again in a moment.");
+      setError("Bağlantı hatası oluştu. Lütfen biraz sonra tekrar deneyin.");
     } finally {
       setBusy(false);
     }
