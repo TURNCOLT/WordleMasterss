@@ -5,6 +5,8 @@ import Wordmark from "@/components/Wordmark";
 import { useAuth } from "@/lib/AuthContext";
 import { useProfile } from "@/lib/profile-context";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/ThemeToggle";
+
 
 const NAV = [
   { to: "/play", label: "Play", icon: Play },
@@ -40,6 +42,8 @@ export default function AppShell({ children }) {
           </nav>
 
           <div className="flex items-center gap-2">
+                      <ThemeToggle />
+
             <div className="flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 font-mono text-xs font-bold text-primary">
               <Trophy className="h-3.5 w-3.5" />
               {profile?.total_points ?? 0}
