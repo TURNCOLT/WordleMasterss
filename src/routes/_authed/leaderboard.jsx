@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Flame, Loader2, Trophy } from "lucide-react";
-import { base44 } from "@/api/base44Client";
 import PlayerRow from "@/components/leaderboard/PlayerRow";
 import { useAuth } from "@/lib/AuthContext";
 import { useProfile } from "@/lib/profile-context";
 import { winRate } from "@/lib/gameRules";
+import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/leaderboard")({
-  head: () => ({ meta: [{ title: "Leaderboard — Word Arena" }] }),
+  head: () => ({ meta: [{ title: "Leaderboard — Wordle Arena" }] }),
   component: LeaderboardPage,
 });
 
@@ -24,18 +24,22 @@ function LeaderboardPage() {
 
     async function load() {
       try {
-        const page = await base44.entities.Profile.list({ sort: "-total_points", limit: 100 });
-        if (active) setPlayers(page.items);
+        const { data } = await supabase
+          .from("profiles")
+          .select("*")
+          .order("total_points", { ascending: false })
+          .limit(100);
+        if (active && data) {
+          setPlayers(data.map((p) => ({ ...p, user_id: p.id })));
+        }
       } finally {
         if (active) setLoading(false);
       }
     }
 
     load();
-    const unsubscribe = base44.entities.Profile.subscribe(() => load());
     return () => {
       active = false;
-      unsubscribe();
     };
   }, []);
 
