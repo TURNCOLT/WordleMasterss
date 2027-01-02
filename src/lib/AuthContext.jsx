@@ -1,5 +1,17 @@
+import { queryOptions } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
+
+export const authQuery = queryOptions({
+  queryKey: ["auth", "me"],
+  queryFn: async () => {
+    if (typeof window === "undefined") return { user: null, error: null };
+    const { data } = await supabase.auth.getSession();
+    return { user: data.session?.user ?? null, error: null };
+  },
+  staleTime: 0,
+  retry: false,
+});
 
 const AuthContext = createContext(null);
 
